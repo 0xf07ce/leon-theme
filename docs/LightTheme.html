@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leon Light — Theme Reference</title>
+<title>Leonic Light / Leon Light — Platform Theme Reference</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -122,19 +122,44 @@
   .att { color: var(--c-attribute); }
   .dec { color: var(--c-decorator); text-decoration: underline; }
   .note { font-size:11px; color:#aaa; margin-top:10px; }
+  .platform-switch {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 14px;
+  }
+  .platform-switch button {
+    appearance: none;
+    border: 1px solid #d4d0c8;
+    background: #fffaf1;
+    color: #2e2e2e;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .platform-switch button.active {
+    background: #9d7124;
+    border-color: #9d7124;
+    color: #fffaf1;
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>Leon Light — Theme Reference &amp; Live Playground</h1>
-  <p>요소별 색상을 편집하면 오른쪽 코드 프리뷰에 즉시 반영됩니다. (변경값은 저장되지 않습니다 · 새로고침 시 원복)</p>
+  <h1>Leonic Light / Leon Light — Platform Theme Reference &amp; Live Playground</h1>
+  <p>VS Code와 JetBrains Light는 별도 색상표로 관리됩니다. 플랫폼을 선택하면 해당 기준의 값이 오른쪽 코드 프리뷰에 반영됩니다.</p>
 </header>
 
 <div class="layout">
   <div class="panel-left" id="controls"></div>
   <div class="panel-right">
+    <div class="platform-switch" id="platformSwitch">
+      <button type="button" data-theme="vscode" class="active">VS Code</button>
+      <button type="button" data-theme="jetbrains">JetBrains</button>
+    </div>
     <div class="preview-wrap">
-      <div class="preview-title">preview.ts / preview.py</div>
+      <div class="preview-title" id="previewTitle">VS Code · preview.ts / preview.py</div>
       <pre class="code" id="preview"></pre>
     </div>
     <p class="note">RGB 값은 HEX에서 자동 계산됩니다. HEX 입력칸에 직접 값을 넣거나 스와치를 클릭해 색을 고르세요.</p>
@@ -142,8 +167,13 @@
 </div>
 
 <script>
-// ---- Theme element data (from vscode/themes/Leon-Light-color-theme.json) ----
-const GROUPS = [
+// ---- Theme element data split by platform ----
+const THEMES = {
+  vscode: {
+    title: "VS Code · Leonic Light",
+    sample: "Leonic Light",
+    source: "vscode/themes/Leonic-Light-color-theme.json",
+    groups: [
   { section: "Editor / UI", items: [
     { var: "--bg",         name: "Background",     desc: "editor.background",  hex: "#f7f3e9" },
     { var: "--fg",         name: "Foreground",     desc: "editor.foreground / text", hex: "#2e2e2e" },
@@ -178,10 +208,56 @@ const GROUPS = [
     { var: "--c-property", name: "Property (JS/TS)", desc: "variable.other.property → 검정", hex: "#000000" },
     { var: "--c-attribute",name: "HTML attribute", desc: "entity.other.attribute-name", hex: "#7b3005" },
   ]},
-];
+    ],
+  },
+  jetbrains: {
+    title: "JetBrains · Leon Light",
+    sample: "Leon Light",
+    source: "jetbrains/Leon_Light.icls",
+    groups: [
+      { section: "Editor / UI", items: [
+        { var: "--bg",         name: "Background",     desc: "TEXT BACKGROUND", hex: "#FFFFFF" },
+        { var: "--fg",         name: "Foreground",     desc: "TEXT FOREGROUND", hex: "#2e2e2e" },
+        { var: "--ui-gutter",  name: "Gutter",         desc: "EDITOR_GUTTER_BACKGROUND", hex: "#F5F5F5" },
+        { var: "--ui-linenr",  name: "Line number",    desc: "line number foreground", hex: "#9a9a9a" },
+        { var: "--terminal-bg", name: "Console / Terminal", desc: "CONSOLE_BACKGROUND_KEY", hex: "#E9E9E9" },
+      ]},
+      { section: "Comments", items: [
+        { var: "--c-comment",  name: "Comment",        desc: "DEFAULT_LINE_COMMENT", hex: "#a0a0a0" },
+        { var: "--c-doc",      name: "Doc comment",    desc: "DEFAULT_DOC_COMMENT (italic)", hex: "#9fb2ac" },
+      ]},
+      { section: "Keywords & Constants", items: [
+        { var: "--c-keyword",  name: "Keyword",        desc: "DEFAULT_KEYWORD", hex: "#009610" },
+        { var: "--c-constant", name: "Constant",       desc: "DEFAULT_CONSTANT", hex: "#8000c2" },
+        { var: "--c-decorator",name: "Decorator",      desc: "PY.DECORATOR", hex: "#0a6e7a" },
+      ]},
+      { section: "Strings & Numbers", items: [
+        { var: "--c-string",   name: "String",         desc: "DEFAULT_STRING", hex: "#9d7124" },
+        { var: "--c-escape",   name: "String escape",  desc: "DEFAULT_VALID_STRING_ESCAPE", hex: "#9d7124" },
+        { var: "--c-number",   name: "Number",         desc: "DEFAULT_NUMBER", hex: "#e06600" },
+      ]},
+      { section: "Functions", items: [
+        { var: "--c-function", name: "Function / Method", desc: "DEFAULT_FUNCTION_CALL / DECLARATION", hex: "#e0218a" },
+      ]},
+      { section: "Types", items: [
+        { var: "--c-class",    name: "Class / Struct / Enum / Type", desc: "DEFAULT_CLASS_NAME / OC.STRUCT_LIKE", hex: "#0036e0" },
+        { var: "--c-interface",name: "Interface",      desc: "DEFAULT_INTERFACE_NAME", hex: "#0a6e7a" },
+        { var: "--c-namespace",name: "Namespace",      desc: "OC.NAMESPACE_LIKE", hex: "#2e2e2e" },
+      ]},
+      { section: "Variables & Members", items: [
+        { var: "--c-parameter",name: "Parameter / Variable", desc: "DEFAULT_LOCAL_VARIABLE / PARAMETER", hex: "#000000" },
+        { var: "--c-self",     name: "this / self",    desc: "PY.SELF_PARAMETER", hex: "#000000" },
+        { var: "--c-property", name: "Property / Field", desc: "DEFAULT_INSTANCE_FIELD / JS.INSTANCE_MEMBER_VARIABLE", hex: "#000000" },
+        { var: "--c-attribute",name: "HTML attribute", desc: "HTML_ATTRIBUTE_NAME", hex: "#7b3005" },
+      ]},
+    ],
+  },
+};
+
+let activeTheme = "vscode";
 
 // ---- Code sample (spans reference token classes) ----
-const CODE = `<span class="ln">1</span><span class="cmt">// Leon Light — syntax sample</span>
+const CODE = `<span class="ln">1</span><span class="cmt">// __SAMPLE__ — syntax sample</span>
 <span class="ln">2</span><span class="doc">/** Represents an RGB color triplet */</span>
 <span class="ln">3</span><span class="kw">import</span> { <span class="cls">Color</span> } <span class="kw">from</span> <span class="str">"./color"</span>;
 <span class="ln">4</span>
@@ -218,6 +294,11 @@ const CODE = `<span class="ln">1</span><span class="cmt">// Leon Light — synta
 
 // ---- Render controls ----
 const root = document.documentElement;
+const controls = document.getElementById('controls');
+const preview = document.getElementById('preview');
+const previewTitle = document.getElementById('previewTitle');
+const platformSwitch = document.getElementById('platformSwitch');
+
 function hexToRgb(h){
   h = h.replace('#','');
   if(h.length===3) h = h.split('').map(c=>c+c).join('');
@@ -226,36 +307,50 @@ function hexToRgb(h){
 }
 function setVar(v, hex){ root.style.setProperty(v, hex); }
 
-const controls = document.getElementById('controls');
-GROUPS.forEach(g=>{
-  const h = document.createElement('h2');
-  h.className='section'; h.textContent=g.section;
-  controls.appendChild(h);
-  g.items.forEach(it=>{
-    setVar(it.var, it.hex);
-    const row = document.createElement('div'); row.className='row';
-    const sw = document.createElement('input');
-    sw.type='color'; sw.className='swatch'; sw.value=it.hex;
-    const lab = document.createElement('div'); lab.className='label';
-    lab.innerHTML = `<div class="name">${it.name}</div><div class="desc">${it.desc}</div>`;
-    const hex = document.createElement('input');
-    hex.type='text'; hex.className='hex'; hex.value=it.hex;
-    const rgb = document.createElement('span'); rgb.className='rgb';
-    const updateRgb = (hx)=>{ const [r,gg,b]=hexToRgb(hx); rgb.textContent=`rgb(${r}, ${gg}, ${b})`; };
-    updateRgb(it.hex);
-    const apply = (hx)=>{ setVar(it.var, hx); updateRgb(hx); };
-    sw.addEventListener('input', e=>{ hex.value=e.target.value; apply(e.target.value); });
-    hex.addEventListener('input', e=>{
-      let val = e.target.value.trim();
-      if(!val.startsWith('#')) val = '#'+val;
-      if(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(val)){ sw.value = val.length===4 ? '#'+val.slice(1).split('').map(c=>c+c).join('') : val; apply(val); }
+function renderTheme(themeKey){
+  activeTheme = themeKey;
+  const theme = THEMES[themeKey];
+  controls.replaceChildren();
+  previewTitle.textContent = `${theme.title} · preview.ts / preview.py`;
+  preview.innerHTML = CODE.replace("__SAMPLE__", theme.sample);
+
+  theme.groups.forEach(g=>{
+    const h = document.createElement('h2');
+    h.className='section'; h.textContent=g.section;
+    controls.appendChild(h);
+    g.items.forEach(it=>{
+      setVar(it.var, it.hex);
+      const row = document.createElement('div'); row.className='row';
+      const sw = document.createElement('input');
+      sw.type='color'; sw.className='swatch'; sw.value=it.hex;
+      const lab = document.createElement('div'); lab.className='label';
+      lab.innerHTML = `<div class="name">${it.name}</div><div class="desc">${it.desc}</div>`;
+      const hex = document.createElement('input');
+      hex.type='text'; hex.className='hex'; hex.value=it.hex;
+      const rgb = document.createElement('span'); rgb.className='rgb';
+      const updateRgb = (hx)=>{ const [r,gg,b]=hexToRgb(hx); rgb.textContent=`rgb(${r}, ${gg}, ${b})`; };
+      updateRgb(it.hex);
+      const apply = (hx)=>{ setVar(it.var, hx); updateRgb(hx); };
+      sw.addEventListener('input', e=>{ hex.value=e.target.value; apply(e.target.value); });
+      hex.addEventListener('input', e=>{
+        let val = e.target.value.trim();
+        if(!val.startsWith('#')) val = '#'+val;
+        if(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(val)){ sw.value = val.length===4 ? '#'+val.slice(1).split('').map(c=>c+c).join('') : val; apply(val); }
+      });
+      row.append(sw, lab, hex, rgb);
+      controls.appendChild(row);
     });
-    row.append(sw, lab, hex, rgb);
-    controls.appendChild(row);
   });
+}
+
+platformSwitch.addEventListener('click', e=>{
+  const button = e.target.closest('button[data-theme]');
+  if(!button) return;
+  platformSwitch.querySelectorAll('button').forEach(btn=>btn.classList.toggle('active', btn === button));
+  renderTheme(button.dataset.theme);
 });
 
-document.getElementById('preview').innerHTML = CODE;
+renderTheme(activeTheme);
 </script>
 </body>
 </html>

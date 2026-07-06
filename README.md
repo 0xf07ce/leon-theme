@@ -1,13 +1,13 @@
 # Leon Theme
 
-**Leon** is a collection of color themes for keeping a consistent look and feel across multiple editors. The JetBrains `.icls` schemes are the source of truth, and the other platform versions are maintained as ports.
+**Leon** is a collection of platform-specific Light and Dark color themes for JetBrains IDEs, Visual Studio Code, and iTerm2. Each platform variant is maintained for its own editor UI and may differ in color details.
 
 ## Contents
 
 | Folder | Platform | Description |
 |--------|----------|-------------|
-| [`vscode/`](./vscode) | Visual Studio Code | Leon Light / Leon Dark theme extension |
-| [`jetbrains/`](./jetbrains) | JetBrains IDEs (CLion, etc.) | `Leon_Light.icls`, `Leon_Dark.icls` (source schemes) |
+| [`vscode/`](./vscode) | Visual Studio Code | Leonic Light / Dark theme extension |
+| [`jetbrains/`](./jetbrains) | JetBrains IDEs (CLion, etc.) | `Leon_Light.icls`, `Leon_Dark.icls` |
 | [`iterm/`](./iterm) | iTerm2 | `Leon_Light.itermcolors` |
 
 ## Installation
@@ -17,7 +17,7 @@
 Install the `.vsix` file from [Releases](https://github.com/0xf07ce/leon-theme/releases), or run:
 
 ```bash
-code --install-extension leon-theme-1.1.3.vsix
+code --install-extension leonic-color-theme-1.2.0.vsix
 ```
 
 See [`vscode/README.md`](./vscode/README.md) for usage details, including theme selection and automatic switching with the OS color scheme.

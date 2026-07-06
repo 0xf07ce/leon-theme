@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Leonic icon">
+  <defs>
+    <linearGradient id="paper" x1="28" y1="18" x2="222" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffaf1"/>
+      <stop offset="0.55" stop-color="#f7f3e9"/>
+      <stop offset="1" stop-color="#e8e2d7"/>
+    </linearGradient>
+    <linearGradient id="terminal" x1="78" y1="78" x2="226" y2="226" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#24211d"/>
+      <stop offset="1" stop-color="#0f1110"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#6b5e4d" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="256" height="256" rx="46" fill="url(#paper)"/>
+
+  <g opacity="0.35" stroke="#d8d1c5" stroke-width="1" stroke-linecap="round">
+    <path d="M34 54c24-8 43 5 70-2 22-6 39-18 76-8"/>
+    <path d="M24 100c29 5 51-10 82-4 33 7 57 1 103-8"/>
+    <path d="M42 143c33-7 63 5 95-2 28-6 46-15 76-8"/>
+    <path d="M29 191c40 6 68-10 104-3 30 6 47 9 84-2"/>
+  </g>
+  <g opacity="0.16" fill="#b8aa98">
+    <circle cx="58" cy="43" r="2.2"/>
+    <circle cx="181" cy="35" r="1.8"/>
+    <circle cx="42" cy="160" r="1.6"/>
+    <circle cx="211" cy="154" r="2.1"/>
+    <circle cx="92" cy="216" r="1.7"/>
+  </g>
+
+  <rect x="28" y="28" width="92" height="92" rx="12" fill="#9d7124" filter="url(#softShadow)"/>
+  <rect x="39" y="39" width="70" height="70" rx="7" fill="none" stroke="#f7f3e9" stroke-width="6"/>
+  <path d="M62 57v39h31" fill="none" stroke="#f7f3e9" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="72" y="84" width="156" height="128" rx="18" fill="url(#terminal)" filter="url(#softShadow)"/>
+  <rect x="72" y="84" width="156" height="30" rx="18" fill="#343029"/>
+  <path d="M72 103h156" stroke="#161614" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="94" cy="99" r="5" fill="#9d7124"/>
+  <circle cx="112" cy="99" r="5" fill="#d8ccb8"/>
+  <circle cx="130" cy="99" r="5" fill="#6fa46e"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96 139l17 15-17 15" stroke="#63d471" stroke-width="9"/>
+    <path d="M124 170h58" stroke="#c9f7c6" stroke-width="9"/>
+    <path d="M124 144h74" stroke="#6fa46e" stroke-width="7" opacity="0.78"/>
+  </g>
+
+  <rect x="76" y="118" width="148" height="90" rx="12" fill="none" stroke="#f7f3e9" stroke-opacity="0.08" stroke-width="2"/>
+</svg>
