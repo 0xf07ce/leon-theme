@@ -1,8 +1,8 @@
 {
   "name": "leon-theme",
   "displayName": "Leon Themes",
-  "description": "JetBrains 'Leon Light' / 'Leon Dark' 컬러 스키마를 VS Code로 이식한 테마",
-  "version": "1.1.4",
+  "description": "Light는 전통 서재에서 한지에 작성하는 따뜻한 느낌, Dark는 90년대 말 텔넷의 마지막 부흥기 느낌의 VS Code 테마",
+  "version": "1.2.0",
   "publisher": "0xf07ce",
   "license": "MIT",
   "author": "0xf07ce",

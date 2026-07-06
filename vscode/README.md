@@ -14,7 +14,7 @@ Leon이 30년간 사용해 온 **Leon Light** / **Leon Dark** 컬러 스키마�
 [Releases](https://github.com/0xf07ce/leon-theme/releases)에서 최신 `.vsix`를 받아:
 
 ```bash
-code --install-extension leon-theme-1.1.4.vsix
+code --install-extension leon-theme-<version>.vsix
 ```
 
 또는 VS Code에서 `Cmd+Shift+P` → **Extensions: Install from VSIX...** 로 선택.

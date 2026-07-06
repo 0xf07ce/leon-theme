@@ -7,8 +7,8 @@
   <colors>
     <option name="CARET_COLOR" value="1A1A1A" />
     <option name="CARET_ROW_COLOR" value="" />
-    <option name="CONSOLE_BACKGROUND_KEY" value="F7F3E9" />
-    <option name="EDITOR_GUTTER_BACKGROUND" value="F2EEDE" />
+    <option name="CONSOLE_BACKGROUND_KEY" value="E9E9E9" />
+    <option name="EDITOR_GUTTER_BACKGROUND" value="F5F5F5" />
     <option name="FOLDED_TEXT_BORDER_COLOR" value="CFCF9E" />
     <option name="IMAGES_BACKGROUND" value="D6D6D6" />
     <option name="INDENT_GUIDE" value="C8C8C8" />
@@ -86,12 +86,12 @@
     </option>
     <option name="DEFAULT_GLOBAL_VARIABLE">
       <value>
-        <option name="FOREGROUND" value="9d7124" />
+        <option name="FOREGROUND" value="000000" />
       </value>
     </option>
     <option name="DEFAULT_INSTANCE_FIELD">
       <value>
-        <option name="FOREGROUND" value="9d7124" />
+        <option name="FOREGROUND" value="000000" />
       </value>
     </option>
     <option name="DEFAULT_INTERFACE_NAME">
@@ -118,7 +118,7 @@
     </option>
     <option name="DEFAULT_LOCAL_VARIABLE">
       <value>
-        <option name="FOREGROUND" value="9d7124" />
+        <option name="FOREGROUND" value="000000" />
       </value>
     </option>
     <option name="DEFAULT_NUMBER">
@@ -128,7 +128,7 @@
     </option>
     <option name="DEFAULT_PARAMETER">
       <value>
-        <option name="FOREGROUND" value="9d7124" />
+        <option name="FOREGROUND" value="000000" />
         <option name="FONT_TYPE" value="2" />
       </value>
     </option>
@@ -147,12 +147,12 @@
     </option>
     <option name="DEFAULT_STRING">
       <value>
-        <option name="FOREGROUND" value="000000" />
+        <option name="FOREGROUND" value="9d7124" />
       </value>
     </option>
     <option name="DEFAULT_VALID_STRING_ESCAPE">
       <value>
-        <option name="FOREGROUND" value="000000" />
+        <option name="FOREGROUND" value="9d7124" />
       </value>
     </option>
     <option name="ENUM_NAME_ATTRIBUTES">
@@ -167,7 +167,7 @@
     </option>
     <option name="HTML_ATTRIBUTE_VALUE">
       <value>
-        <option name="FOREGROUND" value="000000" />
+        <option name="FOREGROUND" value="9d7124" />
       </value>
     </option>
     <option name="IMPLICIT_ANONYMOUS_CLASS_PARAMETER_ATTRIBUTES" baseAttributes="" />
@@ -184,7 +184,7 @@
     </option>
     <option name="JS.INSTANCE_MEMBER_VARIABLE">
       <value>
-        <option name="FOREGROUND" value="9d7124" />
+        <option name="FOREGROUND" value="000000" />
       </value>
     </option>
     <option name="KOTLIN_MUTABLE_VARIABLE">
@@ -209,7 +209,7 @@
     </option>
     <option name="OC.NAMESPACE_LIKE">
       <value>
-        <option name="FOREGROUND" value="357b88" />
+        <option name="FOREGROUND" value="2e2e2e" />
       </value>
     </option>
     <option name="OC.OVERLOADED_OPERATOR">
@@ -219,7 +219,7 @@
     </option>
     <option name="OC.STRUCT_FIELD">
       <value>
-        <option name="FOREGROUND" value="9d7124" />
+        <option name="FOREGROUND" value="000000" />
       </value>
     </option>
     <option name="OC.STRUCT_LIKE">
@@ -265,13 +265,13 @@
     </option>
     <option name="PY.SELF_PARAMETER">
       <value>
-        <option name="FOREGROUND" value="9d7124" />
+        <option name="FOREGROUND" value="000000" />
       </value>
     </option>
     <option name="TEXT">
       <value>
         <option name="FOREGROUND" value="2e2e2e" />
-        <option name="BACKGROUND" value="f7f3e9" />
+        <option name="BACKGROUND" value="FFFFFF" />
         <option name="EFFECT_TYPE" value="5" />
       </value>
     </option>
