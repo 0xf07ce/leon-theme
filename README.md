@@ -1,6 +1,6 @@
 # Leon Theme
 
-**Leon** is a collection of platform-specific Light and Dark color themes for JetBrains IDEs, Visual Studio Code, and iTerm2. Each platform variant is maintained for its own editor UI and may differ in color details.
+**Leonic** is a collection of platform-specific Light and Dark color themes for JetBrains IDEs, Visual Studio Code, and iTerm2. Each platform variant is maintained for its own editor UI and may differ in color details.
 
 ## Contents
 

@@ -1,8 +1,8 @@
-<scheme name="Leon-mac" version="142" parent_scheme="Darcula">
+<scheme name="Leon Dark" version="142" parent_scheme="Darcula">
   <metaInfo>
     <property name="ide">CLion</property>
     <property name="ideVersion">2026.1.3.0.0</property>
-    <property name="originalScheme">Leon-mac</property>
+    <property name="originalScheme">Leon Dark</property>
   </metaInfo>
   <colors>
     <option name="CARET_COLOR" value="" />
