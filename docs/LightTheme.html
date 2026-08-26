@@ -120,7 +120,7 @@
   .slf { color: var(--c-self); }
   .prp { color: var(--c-property); }
   .att { color: var(--c-attribute); }
-  .dec { color: var(--c-decorator); text-decoration: underline; }
+  .dec { color: var(--c-decorator); }
   .note { font-size:11px; color:#aaa; margin-top:10px; }
   .platform-switch {
     display: flex;
@@ -139,8 +139,8 @@
     cursor: pointer;
   }
   .platform-switch button.active {
-    background: #9d7124;
-    border-color: #9d7124;
+    background: #83570a;
+    border-color: #83570a;
     color: #fffaf1;
   }
 </style>
@@ -174,40 +174,41 @@ const THEMES = {
     sample: "Leonic Light",
     source: "vscode/themes/Leonic-Light-color-theme.json",
     groups: [
-  { section: "Editor / UI", items: [
-    { var: "--bg",         name: "Background",     desc: "editor.background",  hex: "#f7f3e9" },
-    { var: "--fg",         name: "Foreground",     desc: "editor.foreground / text", hex: "#2e2e2e" },
-    { var: "--ui-gutter",  name: "Gutter",         desc: "editorGutter.background", hex: "#f2eede" },
-    { var: "--ui-linenr",  name: "Line number",    desc: "editorLineNumber.foreground", hex: "#9a9a9a" },
-  ]},
-  { section: "Comments", items: [
-    { var: "--c-comment",  name: "Comment",        desc: "comment", hex: "#a0a0a0" },
-    { var: "--c-doc",      name: "Doc comment",    desc: "comment.documentation (italic)", hex: "#9fb2ac" },
-  ]},
-  { section: "Keywords & Constants", items: [
-    { var: "--c-keyword",  name: "Keyword",        desc: "keyword, storage, tag → 비비드 그린", hex: "#009610" },
-    { var: "--c-constant", name: "Constant",       desc: "constant.language / other → 보라", hex: "#8000c2" },
-    { var: "--c-decorator",name: "Decorator",      desc: "meta.decorator (underline) → 시안", hex: "#0a6e7a" },
-  ]},
-  { section: "Strings & Numbers", items: [
-    { var: "--c-string",   name: "String",         desc: "string, escape, YAML → 브라운", hex: "#9d7124" },
-    { var: "--c-escape",   name: "String escape",  desc: "constant.character.escape → 브라운", hex: "#9d7124" },
-    { var: "--c-number",   name: "Number",         desc: "constant.numeric → 앰버 오렌지", hex: "#e06600" },
-  ]},
-  { section: "Functions", items: [
-    { var: "--c-function", name: "Function / Method", desc: "entity.name.function → 핑크", hex: "#e0218a" },
-  ]},
-  { section: "Types", items: [
-    { var: "--c-class",    name: "Class / Struct / Enum / Type", desc: "entity.name.type/class → 선명한 파랑", hex: "#0036e0" },
-    { var: "--c-interface",name: "Interface",      desc: "interface, decorator → 시안", hex: "#0a6e7a" },
-    { var: "--c-namespace",name: "Namespace",      desc: "entity.name.namespace (C++) → 일반 텍스트", hex: "#2e2e2e" },
-  ]},
-  { section: "Variables & Members", items: [
-    { var: "--c-parameter",name: "Parameter / Variable", desc: "variable, parameter → 검정", hex: "#000000" },
-    { var: "--c-self",     name: "this / self",    desc: "variable.language.this/self → 검정", hex: "#000000" },
-    { var: "--c-property", name: "Property (JS/TS)", desc: "variable.other.property → 검정", hex: "#000000" },
-    { var: "--c-attribute",name: "HTML attribute", desc: "entity.other.attribute-name", hex: "#7b3005" },
-  ]},
+      { section: "Editor / UI", items: [
+        { var: "--bg", name: "Background", desc: "editor.background", hex: "#f7f3e9" },
+        { var: "--fg", name: "Foreground", desc: "editor.foreground / text", hex: "#4e4e4e" },
+        { var: "--ui-gutter", name: "Gutter", desc: "editorGutter.background", hex: "#f3efe5" },
+        { var: "--ui-linenr", name: "Line number", desc: "editorLineNumber.foreground", hex: "#a09884" },
+        { var: "--terminal-bg", name: "Console / Terminal", desc: "terminal.background / panel.background", hex: "#efece2" },
+      ]},
+      { section: "Comments", items: [
+        { var: "--c-comment", name: "Comment", desc: "comment", hex: "#8c919a" },
+        { var: "--c-doc", name: "Doc comment", desc: "comment.documentation (italic)", hex: "#8c919a" },
+      ]},
+      { section: "Keywords & Constants", items: [
+        { var: "--c-keyword", name: "Keyword", desc: "keyword, storage, tag → 다크 그린", hex: "#15701f" },
+        { var: "--c-constant", name: "Constant", desc: "constant.language / other → 보라", hex: "#7a1fae" },
+        { var: "--c-decorator", name: "Decorator", desc: "meta.decorator → 틸", hex: "#246e72" },
+      ]},
+      { section: "Strings & Numbers", items: [
+        { var: "--c-string", name: "String", desc: "string, escape, YAML → 황토", hex: "#83570a" },
+        { var: "--c-escape", name: "String escape", desc: "constant.character.escape → 황토", hex: "#83570a" },
+        { var: "--c-number", name: "Number", desc: "constant.numeric → 앰버 브라운", hex: "#c45a00" },
+      ]},
+      { section: "Functions", items: [
+        { var: "--c-function", name: "Function / Method", desc: "entity.name.function → 마젠타", hex: "#b8146f" },
+      ]},
+      { section: "Types", items: [
+        { var: "--c-class", name: "Class / Struct / Enum / Type", desc: "entity.name.type/class → 선명한 파랑", hex: "#1542c1" },
+        { var: "--c-interface", name: "Interface", desc: "entity.name.type.interface → 틸", hex: "#246e72" },
+        { var: "--c-namespace", name: "Namespace", desc: "entity.name.namespace (C++) → 타입과 동일", hex: "#1542c1" },
+      ]},
+      { section: "Variables & Members", items: [
+        { var: "--c-parameter", name: "Parameter / Variable", desc: "variable, parameter (italic)", hex: "#262626" },
+        { var: "--c-self", name: "this / self", desc: "variable.language.this/self", hex: "#262626" },
+        { var: "--c-property", name: "Property (JS/TS)", desc: "variable.other.property", hex: "#262626" },
+        { var: "--c-attribute", name: "HTML attribute", desc: "entity.other.attribute-name", hex: "#8a3a0c" },
+      ]},
     ],
   },
   jetbrains: {
@@ -216,39 +217,39 @@ const THEMES = {
     source: "jetbrains/Leon_Light.icls",
     groups: [
       { section: "Editor / UI", items: [
-        { var: "--bg",         name: "Background",     desc: "TEXT BACKGROUND", hex: "#FFFFFF" },
-        { var: "--fg",         name: "Foreground",     desc: "TEXT FOREGROUND", hex: "#2e2e2e" },
-        { var: "--ui-gutter",  name: "Gutter",         desc: "EDITOR_GUTTER_BACKGROUND", hex: "#F5F5F5" },
-        { var: "--ui-linenr",  name: "Line number",    desc: "line number foreground", hex: "#9a9a9a" },
-        { var: "--terminal-bg", name: "Console / Terminal", desc: "CONSOLE_BACKGROUND_KEY", hex: "#E9E9E9" },
+        { var: "--bg", name: "Background", desc: "TEXT BACKGROUND", hex: "#f7f3e9" },
+        { var: "--fg", name: "Foreground", desc: "TEXT FOREGROUND", hex: "#4e4e4e" },
+        { var: "--ui-gutter", name: "Gutter", desc: "EDITOR_GUTTER_BACKGROUND", hex: "#f3efe5" },
+        { var: "--ui-linenr", name: "Line number", desc: "SELECTED_INDENT_GUIDE", hex: "#a09884" },
+        { var: "--terminal-bg", name: "Console / Terminal", desc: "CONSOLE_BACKGROUND_KEY", hex: "#efece2" },
       ]},
       { section: "Comments", items: [
-        { var: "--c-comment",  name: "Comment",        desc: "DEFAULT_LINE_COMMENT", hex: "#a0a0a0" },
-        { var: "--c-doc",      name: "Doc comment",    desc: "DEFAULT_DOC_COMMENT (italic)", hex: "#9fb2ac" },
+        { var: "--c-comment", name: "Comment", desc: "DEFAULT_LINE_COMMENT", hex: "#8c919a" },
+        { var: "--c-doc", name: "Doc comment", desc: "DEFAULT_DOC_COMMENT (italic)", hex: "#8c919a" },
       ]},
       { section: "Keywords & Constants", items: [
-        { var: "--c-keyword",  name: "Keyword",        desc: "DEFAULT_KEYWORD", hex: "#009610" },
-        { var: "--c-constant", name: "Constant",       desc: "DEFAULT_CONSTANT", hex: "#8000c2" },
-        { var: "--c-decorator",name: "Decorator",      desc: "PY.DECORATOR", hex: "#0a6e7a" },
+        { var: "--c-keyword", name: "Keyword", desc: "DEFAULT_KEYWORD / OC.DIRECTIVE", hex: "#15701f" },
+        { var: "--c-constant", name: "Constant", desc: "DEFAULT_CONSTANT / OC.MACRONAME", hex: "#7a1fae" },
+        { var: "--c-decorator", name: "Decorator", desc: "PY.DECORATOR", hex: "#246e72" },
       ]},
       { section: "Strings & Numbers", items: [
-        { var: "--c-string",   name: "String",         desc: "DEFAULT_STRING", hex: "#9d7124" },
-        { var: "--c-escape",   name: "String escape",  desc: "DEFAULT_VALID_STRING_ESCAPE", hex: "#9d7124" },
-        { var: "--c-number",   name: "Number",         desc: "DEFAULT_NUMBER", hex: "#e06600" },
+        { var: "--c-string", name: "String", desc: "DEFAULT_STRING", hex: "#83570a" },
+        { var: "--c-escape", name: "String escape", desc: "DEFAULT_VALID_STRING_ESCAPE", hex: "#83570a" },
+        { var: "--c-number", name: "Number", desc: "DEFAULT_NUMBER", hex: "#c45a00" },
       ]},
       { section: "Functions", items: [
-        { var: "--c-function", name: "Function / Method", desc: "DEFAULT_FUNCTION_CALL / DECLARATION", hex: "#e0218a" },
+        { var: "--c-function", name: "Function / Method", desc: "DEFAULT_FUNCTION_CALL / DECLARATION", hex: "#b8146f" },
       ]},
       { section: "Types", items: [
-        { var: "--c-class",    name: "Class / Struct / Enum / Type", desc: "DEFAULT_CLASS_NAME / OC.STRUCT_LIKE", hex: "#0036e0" },
-        { var: "--c-interface",name: "Interface",      desc: "DEFAULT_INTERFACE_NAME", hex: "#0a6e7a" },
-        { var: "--c-namespace",name: "Namespace",      desc: "OC.NAMESPACE_LIKE", hex: "#2e2e2e" },
+        { var: "--c-class", name: "Class / Struct / Enum / Type", desc: "DEFAULT_CLASS_NAME / OC.STRUCT_LIKE", hex: "#1542c1" },
+        { var: "--c-interface", name: "Interface", desc: "DEFAULT_INTERFACE_NAME", hex: "#246e72" },
+        { var: "--c-namespace", name: "Namespace", desc: "OC.NAMESPACE_LIKE", hex: "#1542c1" },
       ]},
       { section: "Variables & Members", items: [
-        { var: "--c-parameter",name: "Parameter / Variable", desc: "DEFAULT_LOCAL_VARIABLE / PARAMETER", hex: "#000000" },
-        { var: "--c-self",     name: "this / self",    desc: "PY.SELF_PARAMETER", hex: "#000000" },
-        { var: "--c-property", name: "Property / Field", desc: "DEFAULT_INSTANCE_FIELD / JS.INSTANCE_MEMBER_VARIABLE", hex: "#000000" },
-        { var: "--c-attribute",name: "HTML attribute", desc: "HTML_ATTRIBUTE_NAME", hex: "#7b3005" },
+        { var: "--c-parameter", name: "Parameter / Variable", desc: "DEFAULT_LOCAL_VARIABLE / OC.PARAMETER", hex: "#262626" },
+        { var: "--c-self", name: "this / self", desc: "PY.SELF_PARAMETER", hex: "#262626" },
+        { var: "--c-property", name: "Property / Field", desc: "DEFAULT_INSTANCE_FIELD / OC.STRUCT_FIELD", hex: "#262626" },
+        { var: "--c-attribute", name: "HTML attribute", desc: "HTML_ATTRIBUTE_NAME", hex: "#8a3a0c" },
       ]},
     ],
   },

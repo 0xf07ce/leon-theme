@@ -163,8 +163,7 @@
     {
       "scope": ["meta.decorator", "entity.name.function.decorator", "punctuation.definition.decorator", "meta.function.decorator"],
       "settings": {
-        "foreground": "#4ec9b0",
-        "fontStyle": "underline"
+        "foreground": "#4ec9b0"
       }
     },
     {

@@ -2,9 +2,14 @@
   "name": "leonic-color-theme",
   "displayName": "Leonic",
   "description": "A VS Code theme palette: Light evokes writing on warm hanji in a traditional study, while Dark recalls the late-1990s telnet revival.",
-  "version": "1.2.0",
+  "version": "1.4.1",
   "publisher": "0xf07ce",
   "icon": "images/icon.png",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
   "galleryBanner": {
     "color": "#f7f3e9",
     "theme": "light"
