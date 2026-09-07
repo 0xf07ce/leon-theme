@@ -89,13 +89,13 @@
     {
       "scope": ["comment", "punctuation.definition.comment"],
       "settings": {
-        "foreground": "#8c919a"
+        "foreground": "#B7B3A9"
       }
     },
     {
       "scope": ["comment.block.documentation", "comment.documentation"],
       "settings": {
-        "foreground": "#8c919a",
+        "foreground": "#B7B3A9",
         "fontStyle": "italic"
       }
     },
@@ -157,7 +157,7 @@
     {
       "scope": ["entity.name.type.interface"],
       "settings": {
-        "foreground": "#246e72"
+        "foreground": "#44b2d2"
       }
     },
     {
@@ -215,7 +215,7 @@
         "meta.decorator meta.function-call entity.name.function"
       ],
       "settings": {
-        "foreground": "#246e72"
+        "foreground": "#44b2d2"
       }
     },
     {
@@ -254,7 +254,7 @@
     "method": "#b8146f",
     "class": "#1542c1",
     "struct": "#1542c1",
-    "interface": "#246e72",
+    "interface": "#44b2d2",
     "enum": "#1542c1",
     "type": "#1542c1",
     "typeParameter": "#1542c1",
@@ -272,6 +272,6 @@
     "keyword": "#15701f",
     "string": "#83570a",
     "number": "#c45a00",
-    "decorator": "#246e72"
+    "decorator": "#44b2d2"
   }
 }

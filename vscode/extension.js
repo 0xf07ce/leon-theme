@@ -2,7 +2,7 @@ const vscode = require('vscode');
 
 const TARGET_THEMES = new Set(['Leonic Light', 'Leon Light']);
 const TARGET_LANGUAGES = new Set(['typescript', 'typescriptreact']);
-const DECORATOR_COLOR = '#246e72';
+const DECORATOR_COLOR = '#44b2d2';
 
 function activate(context) {
   const decoratorDecoration = vscode.window.createTextEditorDecorationType({

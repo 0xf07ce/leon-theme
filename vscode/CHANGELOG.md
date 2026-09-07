@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.3
+
+- Leonic Light 색상 조정.
+  - 라인·블록·문서화 주석 `#8c919a` → `#B7B3A9`
+  - 데코레이터·인터페이스 `#246e72` → `#44b2d2`
+
 ## 1.4.1
 
 - Leonic Light: 주요 5색의 채도를 소폭 상향해 선명도 개선 (JetBrains `Leon_Light.icls` 동기화).
