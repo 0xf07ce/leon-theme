@@ -1,6 +1,6 @@
 # Leon Theme
 
-**Leonic** is a collection of platform-specific Light and Dark color themes for JetBrains IDEs, Visual Studio Code, and iTerm2. Each platform variant is maintained for its own editor UI and may differ in color details.
+**Leonic** is a collection of platform-specific Light and Dark color themes for JetBrains IDEs, Visual Studio Code, iTerm2, and the Herdr desktop app. Each platform variant is maintained for its own editor UI and may differ in color details.
 
 ## Contents
 
@@ -9,6 +9,7 @@
 | [`vscode/`](./vscode) | Visual Studio Code | Leonic Light / Dark theme extension |
 | [`jetbrains/`](./jetbrains) | JetBrains IDEs (CLion, etc.) | `Leon_Light.icls`, `Leon_Dark.icls` |
 | [`iterm/`](./iterm) | iTerm2 | `Leon_Light.itermcolors` |
+| [`herdr-app/`](./herdr-app) | Herdr desktop app | `leon-light.json`, `leon-dark.json` |
 
 ## Installation
 
